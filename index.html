@@ -11,6 +11,9 @@
          color: #1e2a3a; background: #faf8f3; }
   header { background: #16283f; color: #f5f2ea; padding: 3.5rem 1.5rem 2.5rem; text-align: center; }
   header h1 { font-size: 2.6rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .logo-trigger { border: 0; padding: 0; color: inherit; background: none; font: inherit;
+                  letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+  .logo-trigger:focus-visible { outline: 2px solid #c8b98a; outline-offset: 0.25rem; }
   header p.tag { margin-top: 0.6rem; color: #c8b98a; font-style: italic; font-size: 1.1rem; }
   main { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
   section { margin-bottom: 2.75rem; }
@@ -36,7 +39,7 @@
 </head>
 <body>
 <header>
-  <h1>Sluggoworks</h1>
+  <h1><button class="logo-trigger" type="button" aria-controls="projects" aria-expanded="false">Sluggoworks</button></h1>
   <p class="tag">Sluggoworks Consulting</p>
 </header>
 <main>
@@ -77,12 +80,10 @@
     </div>
   </section>
 
-  <!-- Projects section hidden 2026-10-19 per Darrin: restore when a better project showcase is ready.
-  <section>
+  <section id="projects" hidden>
     <h2>Projects</h2>
     <p class="proj"><a href="ti-83/">TI-83 Emulator</a> — a TI-BASIC interpreter running in the browser, with Snake, Pong, and Tetris.</p>
   </section>
-  -->
 
   <section class="contact">
     <h2>Contact us</h2>
@@ -90,6 +91,19 @@
     Phone: (801) 610-6385</p>
   </section>
 </main>
-<footer>&copy; Sluggoworks Consulting</footer>
+<footer>&copy; Sluggoworks Consulting · <span>Curious? Click the Sluggoworks name above three times.</span></footer>
+<script>
+  const logoTrigger = document.querySelector('.logo-trigger');
+  const projects = document.querySelector('#projects');
+  let logoClicks = 0;
+
+  logoTrigger.addEventListener('click', () => {
+    logoClicks += 1;
+    if (logoClicks === 3) {
+      projects.hidden = false;
+      logoTrigger.setAttribute('aria-expanded', 'true');
+    }
+  });
+</script>
 </body>
 </html>
