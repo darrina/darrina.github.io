@@ -3,107 +3,229 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sluggoworks Consulting</title>
+<title>Sluggoworks Consulting — Boston-Area Software Consulting</title>
+<meta name="description" content="Sluggoworks Consulting: senior software consulting in the Boston area — AI and GenAI engineering, healthcare software, and engineering leadership. 18-year track record of enterprise delivery.">
+<link rel="canonical" href="https://sluggoworks.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Sluggoworks Consulting — Boston-Area Software Consulting">
+<meta property="og:description" content="Senior engineering leadership for teams shipping AI-powered software. Based in Arlington, MA, serving the Boston area.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sluggoworks.com/">
 <style>
-  :root { color-scheme: light dark; }
+  :root {
+    color-scheme: light dark;
+    --navy: #10233d;
+    --navy-deep: #0b1a2e;
+    --gold: #c19a3f;
+    --gold-soft: #e9dcc0;
+    --ink: #1d2733;
+    --muted: #5b6b7f;
+    --paper: #faf9f6;
+    --card: #ffffff;
+    --line: #e4e0d4;
+    --radius: 12px;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Georgia, 'Times New Roman', serif; line-height: 1.65;
-         color: #1e2a3a; background: #faf8f3; }
-  header { background: #16283f; color: #f5f2ea; padding: 3.5rem 1.5rem 2.5rem; text-align: center; }
-  header h1 { font-size: 2.6rem; letter-spacing: 0.12em; text-transform: uppercase; }
-  .logo-trigger { border: 0; padding: 0; color: inherit; background: none; font: inherit;
-                  letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
-  .logo-trigger:focus-visible { outline: 2px solid #c8b98a; outline-offset: 0.25rem; }
-  header p.tag { margin-top: 0.6rem; color: #c8b98a; font-style: italic; font-size: 1.1rem; }
-  main { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
-  section { margin-bottom: 2.75rem; }
-  h2 { font-size: 1.5rem; color: #16283f; border-bottom: 2px solid #c8b98a;
-       padding-bottom: 0.35rem; margin-bottom: 1rem; }
-  h3 { font-size: 1.12rem; color: #3d5a80; margin: 1.1rem 0 0.35rem; }
-  p { margin-bottom: 0.9rem; }
-  ul { margin: 0.2rem 0 0.9rem 1.4rem; }
-  li { margin-bottom: 0.25rem; }
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 2rem; }
-  .contact { background: #eef0e6; border: 1px solid #d8dcc8; border-radius: 8px; padding: 1.5rem 1.75rem; }
-  .contact a { color: #3d5a80; }
-  .proj { margin-top: 0.6rem; }
-  .proj a { color: #3d5a80; font-weight: bold; }
-  footer { text-align: center; color: #8a8f98; font-size: 0.85rem; padding: 1.5rem; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65; color: var(--ink); background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(250,249,246,.94);
+        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .95rem; color: var(--navy); text-decoration: none; }
+  .brand span { color: var(--gold); }
+  nav ul { display: flex; gap: 1.4rem; list-style: none; }
+  nav a.link { color: var(--muted); text-decoration: none; font-size: .92rem; }
+  nav a.link:hover { color: var(--navy); }
+  @media (max-width: 640px) { nav ul { display: none; } }
+
+  /* Hero */
+  .hero { background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 70%);
+          color: #f4f1e8; padding: 4.5rem 0 4rem; }
+  .eyebrow { display: inline-block; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase;
+             color: var(--gold-soft); border: 1px solid rgba(193,154,63,.55);
+             padding: .35rem .9rem; border-radius: 999px; margin-bottom: 1.4rem; }
+  .hero h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.15; font-weight: 700; max-width: 16em; }
+  .hero p.lede { margin-top: 1.2rem; font-size: 1.12rem; color: #cfd8e3; max-width: 38em; }
+  .cta-row { margin-top: 2rem; display: flex; gap: .9rem; flex-wrap: wrap; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: .98rem;
+         padding: .8rem 1.6rem; border-radius: 8px; transition: transform .12s ease, box-shadow .12s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-gold { background: var(--gold); color: #14243c; }
+  .btn-gold:hover { box-shadow: 0 6px 18px rgba(193,154,63,.35); }
+  .btn-ghost { border: 1px solid rgba(244,241,232,.4); color: #f4f1e8; }
+  .btn-ghost:hover { border-color: #f4f1e8; }
+
+  /* Sections */
+  section.block { padding: 3.5rem 0; }
+  section.band { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .kicker { font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: .5rem; }
+  h2 { font-size: 1.7rem; color: var(--navy); margin-bottom: .6rem; }
+  .sub { color: var(--muted); max-width: 44em; margin-bottom: 2rem; }
+
+  /* Service cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; }
+  .card h3 { font-size: 1.08rem; color: var(--navy); margin-bottom: .55rem; }
+  .card p { color: var(--muted); font-size: .97rem; }
+  .card .tag { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+               color: var(--gold); margin-bottom: .6rem; }
+
+  /* Experience grids */
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem 2rem; }
+  .cols h3 { font-size: 1rem; color: var(--navy); margin-bottom: .4rem; }
+  .cols ul { list-style: none; }
+  .cols li { color: var(--muted); font-size: .95rem; padding: .18rem 0; }
+  .cols li::before { content: "— "; color: var(--gold); }
+  .stack { margin-top: 2rem; }
+  .stack h3 { font-size: 1rem; color: var(--navy); margin: 1.1rem 0 .3rem; }
+  .stack p { color: var(--muted); font-size: .95rem; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+  .about p { color: var(--muted); max-width: 46em; }
+  .about strong { color: var(--ink); }
+  .facts { display: flex; gap: 2.5rem; flex-wrap: wrap; margin-top: 1.25rem; }
+  .fact b { display: block; font-size: 1.6rem; color: var(--navy); }
+  .fact span { font-size: .85rem; color: var(--muted); }
+
+  /* Contact */
+  .contact-band { background: var(--navy); color: #f4f1e8; border-radius: var(--radius);
+                  padding: 2.75rem 2rem; text-align: center; }
+  .contact-band h2 { color: #fff; }
+  .contact-band p { color: #cfd8e3; margin: .6rem auto 1.6rem; max-width: 36em; }
+  .contact-band a.mail { color: var(--gold-soft); }
+  .contact-meta { margin-top: 1.4rem; font-size: .92rem; color: #9fb0c4; }
+
+  footer { text-align: center; color: #8a8f98; font-size: .85rem; padding: 2rem 1.5rem 2.5rem; }
+
   @media (prefers-color-scheme: dark) {
-    body { background: #10151d; color: #d7dce3; }
-    h2 { color: #e8e2d2; }
-    h3, .contact a, .proj a { color: #9fc2e8; }
-    .contact { background: #1a2230; border-color: #2c3a52; }
+    :root { --ink: #dbe1e9; --muted: #9aa7b8; --paper: #0e141d; --card: #151e2a; --line: #243145; --navy: #e8e2d2; }
+    body { background: var(--paper); }
+    nav { background: rgba(14,20,29,.94); }
+    .brand { color: #e8e2d2; }
+    nav a.link:hover { color: #fff; }
+    .hero { background: linear-gradient(135deg, #060c16 0%, #0b1a2e 70%); }
+    .card h3, .cols h3, .stack h3 { color: #e8e2d2; }
+    h2 { color: #eef0f3; }
+    .fact b { color: #fff; }
+    .contact-band { background: #0b1a2e; border: 1px solid var(--line); }
   }
 </style>
 </head>
 <body>
-<header>
-  <h1><button class="logo-trigger" type="button" aria-controls="projects" aria-expanded="false">Sluggoworks</button></h1>
-  <p class="tag">Sluggoworks Consulting</p>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Sluggo<span>works</span></a>
+    <ul>
+      <li><a class="link" href="#services">Services</a></li>
+      <li><a class="link" href="#about">About</a></li>
+      <li><a class="link" href="#experience">Experience</a></li>
+      <li><a class="link" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">Software consulting · Boston area</span>
+    <h1>Senior engineering leadership for teams shipping AI-powered software.</h1>
+    <p class="lede">Sluggoworks Consulting helps companies design, build, and ship enterprise software — from AI features and evaluation to the platforms they run on. Eighteen years of delivery, grounded in healthcare, media, and enterprise IT.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="mailto:sales@sluggoworks.com">Start a conversation</a>
+      <a class="btn btn-ghost" href="#services">What we do</a>
+    </div>
+  </div>
 </header>
+
 <main>
-  <section>
-    <p>Sluggoworks has an 18 year track record of designing and implementing enterprise software and solutions. We provide consistent delivery performance that has resulted in sustained year-over-year profitability and growth for our customers. We are our customer's trusted adviser with an attention to detail and a passion to achieve customer business goals through technology innovation and delivery.</p>
-    <p>Sluggoworks can fill all your IT needs: staff augmentation, team mentoring and leadership, mid-level and executive IT management.</p>
-  </section>
-
-  <section>
-    <h2>Industry Experience</h2>
-    <div class="cols">
-      <div><h3>Media</h3><ul><li>Electronic Publishing</li><li>Entertainment</li><li>News and Syndication</li></ul></div>
-      <div><h3>Professional Services</h3><ul><li>Insurance, Legal, Accounting, Medical, Finance</li></ul></div>
-      <div><h3>Directory Services</h3><ul><li>Yellow Pages</li><li>Business Information</li><li>Real Estate</li></ul></div>
-      <div><h3>Retail</h3><ul><li>eCommerce</li></ul></div>
-      <div><h3>Manufacturing</h3><ul><li>Automotive</li></ul></div>
-      <div><h3>Enterprise IT</h3><ul><li>Knowledge Management</li><li>eDiscovery</li><li>Business Intelligence</li></ul></div>
+  <section class="block" id="services">
+    <div class="wrap">
+      <div class="kicker">Services</div>
+      <h2>What we do</h2>
+      <p class="sub">Engagements range from targeted technical deep-dives to embedded team leadership, and start with a short intro conversation to scope the outcome. Every engagement is scoped around your business goals — technology serves the outcome, not the other way around.</p>
+      <div class="cards">
+        <div class="card">
+          <span class="tag">AI &amp; GenAI</span>
+          <h3>Applied AI engineering</h3>
+          <p>LLM integration into real products, evaluation design, guardrails and prompt-injection defense, RAG and vector search — the unglamorous work that makes AI features reliable in production.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Healthcare</span>
+          <h3>Healthcare software</h3>
+          <p>Deep experience with clinical systems: electronic health records, clinical documentation and note templates, ambient transcription, and the integration and observability work that keeps regulated software trustworthy.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Leadership</span>
+          <h3>Engineering leadership</h3>
+          <p>Staff augmentation, team mentoring and leadership, architecture, and mid-level and executive IT management — for startups, small and mid-size companies, and the enterprise.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2>Technical Experience</h2>
-    <h3>Programming</h3>
-    <p>C#/.NET/ASP.NET/.NET Core/ASP.NET Core, JavaScript/Node/Angular/React/Knockout, Java/SpringBoot, Powershell, Python, C/C++, Unix Shell Scripting, PL/SQL, VB, Perl</p>
-    <h3>Data Systems</h3>
-    <p>MySQL, PostgreSQL, Oracle, SQL Server, MongoDB, DynamoDB, Redis</p>
-    <h3>Operating Systems</h3>
-    <p>Linux, Solaris, Windows Server, VMS</p>
-    <h3>Platforms</h3>
-    <p>Azure, AWS, Search/Information Retrieval, Distributed Computing, Content Management</p>
-  </section>
-
-  <section>
-    <h2>Leadership Experience</h2>
-    <div class="cols">
-      <div><h3>Roles</h3><ul><li>Lead Engineer</li><li>Engineering Manager</li><li>Architect</li><li>VP Technology</li></ul></div>
-      <div><h3>Organizations</h3><ul><li>Startup / Small / Mid-size / Enterprise</li></ul></div>
+  <section class="block band" id="about">
+    <div class="wrap">
+      <div class="kicker">About</div>
+      <h2>A trusted adviser, not a vendor</h2>
+      <div class="about">
+        <p><strong>Sluggoworks</strong> is led by <strong>Darrin Allred</strong>, a principal-level software engineer based in the Boston area, with deep experience in healthcare AI. The practice is built on a simple record: consistent delivery performance that has produced sustained, year-over-year profitability and growth for customers — through attention to detail and a focus on achieving the customer's business goals with technology.</p>
+        <div class="facts">
+          <div class="fact"><b>18 yrs</b><span>enterprise software delivery</span></div>
+          <div class="fact"><b>6</b><span>industry verticals served</span></div>
+          <div class="fact"><b>4</b><span>org sizes, startup to enterprise</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="projects" hidden>
-    <h2>Projects</h2>
-    <p class="proj"><a href="ti-83/">TI-83 Emulator</a> — a TI-BASIC interpreter running in the browser, with Snake, Pong, and Tetris.</p>
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="kicker">Experience</div>
+      <h2>Industry &amp; technical breadth</h2>
+      <p class="sub">The background behind the consulting: two decades across industries, stacks, and platforms.</p>
+      <div class="cols">
+        <div><h3>Media</h3><ul><li>Electronic publishing</li><li>Entertainment</li><li>News and syndication</li></ul></div>
+        <div><h3>Professional services</h3><ul><li>Insurance, legal, accounting, medical, finance</li></ul></div>
+        <div><h3>Directory services</h3><ul><li>Yellow Pages</li><li>Business information</li><li>Real estate</li></ul></div>
+        <div><h3>Retail &amp; manufacturing</h3><ul><li>Retail</li><li>Automotive manufacturing</li></ul></div>
+        <div><h3>Enterprise IT</h3><ul><li>Knowledge management</li><li>eDiscovery</li><li>Business intelligence</li></ul></div>
+      </div>
+      <div class="stack">
+        <h3>AI engineering</h3>
+        <p>LLM evaluation, guardrail design, prompt-injection defense, RAG and vector search (Vespa, OpenSearch), agent frameworks.</p>
+        <h3>Programming</h3>
+        <p>C# / .NET / ASP.NET Core, JavaScript / Node / Angular / React, Java / Spring Boot, Python, PowerShell, C/C++, Unix shell scripting, PL/SQL.</p>
+        <h3>Data systems</h3>
+        <p>MySQL, PostgreSQL, Oracle, SQL Server, MongoDB, DynamoDB, Redis.</p>
+        <h3>Platforms &amp; operating systems</h3>
+        <p>Azure, AWS, Linux, Windows Server · Search and information retrieval, distributed computing, content management.</p>
+      </div>
+    </div>
   </section>
 
-  <section class="contact">
-    <h2>Contact us</h2>
-    <p>Email: <a href="mailto:sales@sluggoworks.com">sales@sluggoworks.com</a><br>
-    Phone: (801) 610-6385</p>
+  <!-- Projects section hidden 2026-10-19 per Darrin: restore when a better project showcase is ready. -->
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="contact-band">
+        <div class="kicker" style="color: var(--gold-soft);">Contact</div>
+        <h2>Let's talk about your project</h2>
+        <p>Based in Arlington, MA — serving the Boston area. Email is the fastest way to reach us; tell us what you're building and we'll tell you honestly whether we're the right fit.</p>
+        <a class="btn btn-gold" href="mailto:sales@sluggoworks.com">sales@sluggoworks.com</a>
+        <div class="contact-meta">Phone: <a class="mail" href="tel:+18016106385">(801) 610-6385</a></div>
+      </div>
+    </div>
   </section>
 </main>
-<footer>&copy; Sluggoworks Consulting · <span>Curious? Click the Sluggoworks name above three times.</span></footer>
-<script>
-  const logoTrigger = document.querySelector('.logo-trigger');
-  const projects = document.querySelector('#projects');
-  let logoClicks = 0;
 
-  logoTrigger.addEventListener('click', () => {
-    logoClicks += 1;
-    if (logoClicks === 3) {
-      projects.hidden = false;
-      logoTrigger.setAttribute('aria-expanded', 'true');
-    }
-  });
-</script>
+<footer>&copy; 2026 Sluggoworks Consulting · Arlington, Massachusetts</footer>
 </body>
 </html>

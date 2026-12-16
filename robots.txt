@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ti-83/
+
+Sitemap: https://sluggoworks.com/sitemap.xml
